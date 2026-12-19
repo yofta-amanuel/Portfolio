@@ -1,4 +1,7 @@
 
+/* Custom styles for Amanuel Misganaw's portfolio.
+   Bootstrap 5 supplies the grid, offcanvas, cards, forms, and collapse;
+   this file sets the dark-blue and cyan theme and the sidebar layout. */
 :root {
   --navy: #0b1f3a;
   --cyan: #22d3ee;
@@ -32,7 +35,7 @@ h2::after { content: ""; flex: 1; max-width: 120px; height: 3px; background: var
 .skip-link:focus { left: 0; }
 .scroll-line { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--cyan); z-index: 2500; }
 
-
+/* Buttons */
 .btn-cyan { background: #22d3ee; border-color: #22d3ee; color: #06182c; font-weight: 600; }
 .btn-cyan:hover, .btn-cyan:focus { background: #67e5f6; border-color: #67e5f6; color: #06182c; }
 .btn-outline-navy { --bs-btn-color: var(--bs-body-color); --bs-btn-border-color: var(--bs-body-color);
@@ -40,7 +43,9 @@ h2::after { content: ""; flex: 1; max-width: 120px; height: 3px; background: var
   --bs-btn-active-bg: var(--bs-body-color); --bs-btn-active-color: var(--bs-body-bg); --bs-btn-active-border-color: var(--bs-body-color); font-weight: 600; }
 .btn-group .btn.active { background: var(--bs-body-color); color: var(--bs-body-bg); }
 
-
+/* Sidebar
+   Bootstrap sets .offcanvas-lg to a transparent background on large screens,
+   so the dark background below needs !important to stay visible. */
 .sidebar {
   background: linear-gradient(180deg, #0b1f3a 0%, #0e2d57 100%) !important;
   color: #e6eef8;
@@ -69,11 +74,13 @@ h2::after { content: ""; flex: 1; max-width: 120px; height: 3px; background: var
   .sidebar { --bs-offcanvas-width: 290px; }
   .sidebar .offcanvas-header { border-bottom: 1px solid rgba(255, 255, 255, .15); }
 }
+
 /* Content */
 .content > section { padding: 4.5rem clamp(1.25rem, 5vw, 4.5rem); max-width: 1100px; }
 .content > section.alt { max-width: none; background: var(--bs-tertiary-bg); }
 .content > section.alt > * { max-width: 1000px; }
 .hero { min-height: 88vh; display: flex; flex-direction: column; justify-content: center; }
+.hero-photo { width: 120px; height: 120px; object-fit: cover; object-position: 50% 20%; border-radius: 50%; border: 4px solid var(--cyan); margin-bottom: 1.2rem; background: #13294b; }
 .eyebrow { color: var(--cyan-text); font-weight: 600; margin-bottom: .5rem; }
 h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 700; letter-spacing: -.02em; }
 .hero-sub { font-size: 1.25rem; font-weight: 500; margin-bottom: .8rem; }
@@ -85,19 +92,19 @@ h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 700; letter-spacing: -.
 .facts dt { font-size: .8rem; font-weight: 500; color: var(--bs-secondary-color); }
 .facts dd { margin: 0; font-weight: 600; }
 
-
+/* Skills */
 .skill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem 2.5rem; }
 .progress { height: 12px; background: var(--bs-body-bg); border: 1px solid var(--bs-border-color); }
 .progress-bar { width: 0; background: linear-gradient(90deg, #0a7e96, #22d3ee); transition: width 1.2s ease; }
 .pct { font-variant-numeric: tabular-nums; }
 .soft-tile { background: var(--bs-body-bg); border: 1px solid var(--bs-border-color); border-top: 3px solid var(--cyan); border-radius: 10px; padding: .9rem 1rem; text-align: center; font-weight: 500; }
 
-
+/* Projects */
 .card { border-radius: 14px; overflow: hidden; border-color: var(--bs-border-color); }
 .card-img-top { width: 100%; height: auto; }
 .stack { font-size: .88rem; color: var(--bs-secondary-color); }
 
-
+/* Education */
 .edu { position: relative; background: var(--bs-body-bg); border: 1px solid var(--bs-border-color); border-radius: 14px; padding: 1.4rem 1.2rem 1.2rem; height: 100%; }
 .step { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--cyan); color: #06182c; font-weight: 700; margin-bottom: .7rem; }
 
@@ -112,4 +119,43 @@ h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 700; letter-spacing: -.
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* ===== Polish: sidebar spacing and a livelier Home section ===== */
+
+/* Bootstrap removes the sidebar padding on large screens, so this rule is more specific */
+.sidebar .sidebar-body { padding: 2.4rem 1.4rem 2rem; }
+
+/* Let each section's background reach the full width; keep the text at a readable width */
+.content > section { max-width: none; }
+.content > section > * { max-width: 1000px; }
+
+/* Home section: soft gradient with a cyan circle on the right */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(34, 211, 238, .22), transparent 45%),
+    linear-gradient(180deg, #e9f4fa 0%, #ffffff 100%);
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  right: -140px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  border: 2px solid rgba(34, 211, 238, .4);
+  box-shadow: inset 0 0 0 44px rgba(34, 211, 238, .07), 0 0 0 44px rgba(34, 211, 238, .05);
+  pointer-events: none;
+}
+.hero > * { position: relative; z-index: 1; }
+
+/* Dark mode version of the Home section */
+[data-bs-theme="dark"] .hero {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(34, 211, 238, .16), transparent 45%),
+    linear-gradient(180deg, #0f2038 0%, #0a1626 100%);
 }
