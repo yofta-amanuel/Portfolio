@@ -4,7 +4,7 @@ Individual assignment for **Internet Programming I (INSY3061)**, Department of I
 
 - **Student:** Amanuel Misganaw
 - **ID:** 0896
-- **GitHub repository:** [https://github.com/yofta-amanuel/Portfolio](https://github.com/yofta-amanuel/Portfolio)
+- **GitHub repository:** [https://yofta-amanuel.github.io/Portfolio/](https://yofta-amanuel.github.io/Portfolio/)
 
 
 ## About the project
